@@ -41,6 +41,19 @@ echo
 echo "== 其他工具 =="
 check_tool git git
 check_tool docker docker
+# 代码托管平台 CLI（git 平台连接环节要用，盘点时就报出装没装）
+for cli in gh glab; do
+  if ! command -v "$cli" >/dev/null 2>&1; then
+    # Git Bash 的 PATH 可能不含 CLI 安装目录（winget 装完仍找不到）
+    for pfx in "/c/Program Files/GitHub CLI" "/c/Program Files/GitLab CLI"; do
+      if [ -x "$pfx/$cli.exe" ]; then
+        export PATH="$PATH:$pfx"
+        break
+      fi
+    done
+  fi
+  check_tool "$cli" "$cli"
+done
 
 echo
 echo "== Git 身份与凭据（注意是否前任账号） =="
